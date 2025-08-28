@@ -47,10 +47,11 @@ export default {
 
 ### Automocking (Recommended)
 
-1. **Register in `.storybook/preview.js`** (NOT in story files):
+1. **Register in the mock in Storybook's preview file**:
+Unlike traditional mocking tools you MUST register the mock in `.storybook/preview.ts` (or equivalent):
 
 ```js
-import { sb } from 'storybook/internal/preview-api';
+import { sb } from 'storybook/test';
 
 // Spy-only (preserves original, adds monitoring)
 sb.mock(import('../lib/session.ts'), { spy: true });
@@ -59,7 +60,10 @@ sb.mock(import('../lib/session.ts'), { spy: true });
 sb.mock(import('uuid'));
 ```
 
+By default the mock will create a simple mocked version of the API using `fn()` from `storybook/test`.
+
 2. **Control in stories**:
+You can override the behaviour of the mocks per-story using `beforeEach` and the `mocked()` type function:
 
 ```js
 import { expect, mocked } from 'storybook/test';
