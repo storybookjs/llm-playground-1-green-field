@@ -1,4 +1,7 @@
 import type { Preview } from '@storybook/react-vite'
+import { sb } from 'storybook/test'
+
+sb.mock(import('@anthropic-ai/sdk'))
 
 const preview: Preview = {
   parameters: {
