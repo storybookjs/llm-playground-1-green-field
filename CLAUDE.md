@@ -11,7 +11,7 @@ In particular:
  - Use mocks to force external API calls to run consistently.
 
 Always checkout the Storybook 9 knowledge because it is crucial for writing good story files:
-./storybook-9-knowledge.md
+./storybook9-essentials.md
 
 It contains migration note information and also information to features like module mocking.
 
