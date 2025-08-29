@@ -45,7 +45,7 @@ export default {
 
 ## Mocking imports in Storybook
 
-To mock imports in Storybook, use Storybook's mocking features.
+To mock imports in Storybook, use Storybook's mocking features. ALWAYS mock external dependencies to ensure stories render consistently.
 
 1. **Register in the mock in Storybook's preview file**:
 To mock dependendencies, you MUST register a module mock in `.storybook/preview.ts` (or equivalent):
@@ -77,6 +77,8 @@ export const LoggedIn: Story = {
   },
 };
 ```
+
+Before doing this ensure you have mocked the import in the preview file.
 
 ## Key Requirements
 
