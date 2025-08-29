@@ -47,7 +47,7 @@ export default {
 
 To mock imports in Storybook, use Storybook's mocking features.
 
-2. **Register in the mock in Storybook's preview file**:
+1. **Register in the mock in Storybook's preview file**:
 To mock dependendencies, you MUST register a module mock in `.storybook/preview.ts` (or equivalent):
 
 ```js
@@ -57,7 +57,7 @@ import { sb } from 'storybook/test';
 sb.mock(import('some-library'));
 ```
 
-1. **Control in stories**:
+2. **Specify mock values in stories**:
 You can override the behaviour of the mocks per-story using `beforeEach` and the `mocked()` type function:
 
 ```js
