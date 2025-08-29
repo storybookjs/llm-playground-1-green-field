@@ -43,23 +43,9 @@ export default {
 };
 ```
 
-## Mocking external calls in Storybook
+## Mocking imports in Storybook
 
-To mock external dependencies in Storybook, use Storybook's mocking features.
-
-1. **Ensure components are written with imported dependencies**:
-
-When writing components, ensure dependendencies that need to be mocked are imported (for instance wrap `fetch` in module that can be imported, and thus mocked). DO NOT use global tools such as `fetch` directly.
-
-```diff
-- const response = await fetch(
--   `https://api.github.com/repos/${owner}/${repo}/issues/${issueNumber}/comments`
-- );
-+ import { wrappedFetch } from '../lib/fetch-wrapper';
-+ const response = await wrappedFetch(
-+  `https://api.github.com/repos/${owner}/${repo}/issues/${issueNumber}/comments`
-+ );
-```
+To mock imports in Storybook, use Storybook's mocking features.
 
 2. **Register in the mock in Storybook's preview file**:
 To mock dependendencies, you MUST register a module mock in `.storybook/preview.ts` (or equivalent):
@@ -68,7 +54,7 @@ To mock dependendencies, you MUST register a module mock in `.storybook/preview.
 import { sb } from 'storybook/test';
 
 // Full mock (replaces with empty fn functions)
-sb.mock(import('../src/lib/fetch-wrapper'));
+sb.mock(import('some-library'));
 ```
 
 1. **Control in stories**:
@@ -76,18 +62,18 @@ You can override the behaviour of the mocks per-story using `beforeEach` and the
 
 ```js
 import { expect, mocked, fn } from 'storybook/test';
-import { wrappedFech } from '../lib/fetch-wrapper';
+import { library } from 'some-library';
 
 const meta = {
   component: AuthButton,
   beforeEach: async () => {
-    mocked(wrappedFetch).mockResolvedValue({ json: fn().mockResolvedValue({ user: 'data' }) });
+    mocked(library).mockResolvedValue({  user: 'data' });
   },
 };
 
 export const LoggedIn: Story = {
   play: async ({ canvas }) => {
-    await expect(wrappedFetch).toHaveBeenCalled();
+    await expect(library).toHaveBeenCalled();
   },
 };
 ```
